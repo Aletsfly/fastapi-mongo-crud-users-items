@@ -1,0 +1,7 @@
+__pycache__
+*.pyc
+
+#si uso vsc o pycharm
+.vscode
+.idea
+.env

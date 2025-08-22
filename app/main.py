@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from .routes import user, item
+from routes import user, item
 
 # Inicialización de la aplicación FastAPI
 app = FastAPI(

@@ -8,7 +8,8 @@ class ItemSchema(BaseModel):
     price: float = Field(..., gt=0)
 
     class Config:
-        schema_extra = {
+        # CORRECCIÓN: 'schema_extra' se renombró a 'json_schema_extra'
+        json_schema_extra = {
             "example": {
                 "name": "Laptop XYZ",
                 "description": "Una laptop potente para desarrollo.",
@@ -23,7 +24,8 @@ class UpdateItemSchema(BaseModel):
     price: Optional[float] = Field(None, gt=0)
 
     class Config:
-        schema_extra = {
+        # CORRECCIÓN: 'schema_extra' se renombró a 'json_schema_extra'
+        json_schema_extra = {
             "example": {
                 "name": "Laptop XYZ Pro",
                 "description": "Una versión mejorada de la laptop.",
@@ -38,10 +40,11 @@ class UserSchema(BaseModel):
     password: str = Field(...)
 
     class Config:
-        schema_extra = {
+        # CORRECCIÓN: 'schema_extra' se renombró a 'json_schema_extra'
+        json_schema_extra = {
             "example": {
-                "fullname": "Juan Perez",
-                "email": "juan.perez@example.com",
+                "fullname": "Alexandro Lopez",
+                "email": "alex.lopez@example.com",
                 "password": "una_contraseña_segura"
             }
         }
@@ -52,9 +55,10 @@ class UserLoginSchema(BaseModel):
     password: str = Field(...)
 
     class Config:
-        schema_extra = {
+        # CORRECCIÓN: 'schema_extra' se renombró a 'json_schema_extra'
+        json_schema_extra = {
             "example": {
-                "email": "juan.perez@example.com",
+                "email": "alex.lopez@example.com",
                 "password": "una_contraseña_segura"
             }
         }
