@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Servicio para la API de FastAPI
+  api:
+    build: .
+    container_name: fastapi_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app  # Sincroniza el código local con el contenedor para desarrollo
+    env_file:
+      - .env  # Carga las variables de entorno desde el archivo .env
+    depends_on:
+      - mongo # Asegura que el contenedor de mongo se inicie antes que la api
+
+  # Servicio para la Base de Datos MongoDB
+  mongo:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db # Persiste los datos de la base de datos
+
+volumes:
+  mongo_data:
