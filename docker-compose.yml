@@ -8,11 +8,11 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./app:/app  # Sincroniza el código local con el contenedor para desarrollo
+      - ./app:/app
     env_file:
-      - .env  # Carga las variables de entorno desde el archivo .env
+      - .env
     depends_on:
-      - mongo # Asegura que el contenedor de mongo se inicie antes que la api
+      - mongo
 
   # Servicio para la Base de Datos MongoDB
   mongo:
@@ -20,8 +20,14 @@ services:
     container_name: mongodb
     ports:
       - "27017:27017"
+    # AÑADIDO: Variables de entorno para el usuario raíz de MongoDB
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root         # Usuario raíz
+      - MONGO_INITDB_ROOT_PASSWORD=rootpassword # Contraseña del usuario raíz
     volumes:
-      - mongo_data:/data/db # Persiste los datos de la base de datos
+      - mongo_data:/data/db
+      # AÑADIDO: Monta el script de inicialización
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
 
 volumes:
   mongo_data:
